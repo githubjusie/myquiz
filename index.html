@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Quiz</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 20px;
+        }
+
+        .quiz {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+        }
+
+        .question {
+            margin-top: 25px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            font-size: 16px;
+        }
+
+        #result {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="quiz">
+
+    <h1>ICT Quiz</h1>
+
+    <label>First Name:</label>
+    <input type="text" id="firstName">
+
+    <label>Last Name:</label>
+    <input type="text" id="lastName">
+
+    <label>Section:</label>
+    <input type="text" id="section">
+
+    <div class="question">
+        <p><b>1. What does HTML stand for?</b></p>
+
+        <label>
+            <input type="radio" name="q1" value="correct">
+            HyperText Markup Language
+        </label><br>
+
+        <label>
+            <input type="radio" name="q1" value="wrong">
+            HighText Machine Language
+        </label><br>
+
+        <label>
+            <input type="radio" name="q1" value="wrong">
+            Hyper Trainer Marking Language
+        </label>
+    </div>
+
+    <div class="question">
+        <p><b>2. What is GitHub?</b></p>
+
+        <label>
+            <input type="radio" name="q2" value="correct">
+            A platform for hosting and collaborating on code
+        </label><br>
+
+        <label>
+            <input type="radio" name="q2" value="wrong">
+            A video editing application
+        </label><br>
+
+        <label>
+            <input type="radio" name="q2" value="wrong">
+            A web browser
+        </label>
+    </div>
+
+    <div class="question">
+        <p><b>3. What does CSS mainly control?</b></p>
+
+        <label>
+            <input type="radio" name="q3" value="correct">
+            The appearance of a webpage
+        </label><br>
+
+        <label>
+            <input type="radio" name="q3" value="wrong">
+            Computer hardware
+        </label><br>
+
+        <label>
+            <input type="radio" name="q3" value="wrong">
+            Internet connection
+        </label>
+    </div>
+
+    <button onclick="submitQuiz()">Submit Quiz</button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+function submitQuiz() {
+
+    let firstName = document.getElementById("firstName").value;
+    let lastName = document.getElementById("lastName").value;
+    let section = document.getElementById("section").value;
+
+    if (firstName === "" || lastName === "" || section === "") {
+        alert("Please complete your information.");
+        return;
+    }
+
+    let score = 0;
+
+    let questions = ["q1", "q2", "q3"];
+
+    questions.forEach(function(question) {
+
+        let answer = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (answer && answer.value === "correct") {
+            score++;
+        }
+
+    });
+
+    document.getElementById("result").innerHTML =
+        "Good job, " + firstName + " " + lastName +
+        "!<br>Section: " + section +
+        "<br>Your Score: " + score + "/3";
+}
+
+</script>
+
+</body>
+</html>
